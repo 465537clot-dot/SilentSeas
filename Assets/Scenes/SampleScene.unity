@@ -845,6 +845,7 @@ MonoBehaviour:
   projectileVelocity: 3.1
   fireRight: {fileID: -2096150648960564228, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   fireLeft: {fileID: 5952749671848962322, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  sail: {fileID: 7059543475842004631, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!60 &679698608
 PolygonCollider2D:
   m_ObjectHideFlags: 0
