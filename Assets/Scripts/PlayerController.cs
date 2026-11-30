@@ -7,9 +7,19 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float projectileVelocity;
     [SerializeField] private InputActionReference fireRight;
     [SerializeField] private InputActionReference fireLeft;
+    [SerializeField] private InputActionReference sail;
+    
+    private bool isSailing = false;
 
     void Update()
     {
+        if (sail.action.WasPressedThisFrame())
+        {
+            float value = sail.action.ReadValue<float>();
+            isSailing = value > 0f;
+            GetComponent<Rigidbody2D>().linearVelocity = isSailing ? transform.up : Vector2.zero;
+        }
+
         if (fireRight.action.WasPressedThisFrame())
         {
             Fire(-90);
