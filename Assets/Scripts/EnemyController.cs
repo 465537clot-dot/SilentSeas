@@ -5,15 +5,26 @@ public class EnemyController : MonoBehaviour
 {
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private float projectileVelocity;
+
+    private PlayerController player;
+
     void Start()
     {
-        StartCoroutine(FireAfterDelay(3f));
+        player = FindAnyObjectByType<PlayerController>();
+        StartCoroutine(FireLoop(3f));
     }
-    IEnumerator FireAfterDelay(float seconds)
+
+    IEnumerator FireLoop(float seconds)
     {
-        yield return new WaitForSeconds(seconds);
-        Fire(90f);
+        while (true)
+        {
+            yield return new WaitForSeconds(seconds);
+            Vector2 toPlayer = player.transform.position - transform.position;
+            float side = Mathf.Sign(Vector2.SignedAngle(transform.up, toPlayer));
+            Fire(side * 90f);
+        }
     }
+
     void Fire(float angle)
     {
         Quaternion rotation = transform.rotation * Quaternion.Euler(0, 0, angle);
