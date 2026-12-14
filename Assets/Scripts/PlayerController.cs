@@ -5,9 +5,11 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private float projectileVelocity;
+    [SerializeField] private float turnSpeed;
     [SerializeField] private InputActionReference fireRight;
     [SerializeField] private InputActionReference fireLeft;
     [SerializeField] private InputActionReference sail;
+    [SerializeField] private InputActionReference turn;
     
     private bool isSailing = false;
 
@@ -18,6 +20,11 @@ public class PlayerController : MonoBehaviour
             float value = sail.action.ReadValue<float>();
             isSailing = value > 0f;
             GetComponent<Rigidbody2D>().linearVelocity = isSailing ? transform.up : Vector2.zero;
+        }
+
+        {
+            float value = turn.action.ReadValue<float>();
+            GetComponent<Rigidbody2D>().angularVelocity = isSailing ? value * turnSpeed : 0f;
         }
 
         if (fireRight.action.WasPressedThisFrame())
