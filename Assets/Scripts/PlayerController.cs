@@ -19,11 +19,11 @@ public class PlayerController : MonoBehaviour
         {
             float value = sail.action.ReadValue<float>();
             isSailing = value > 0f;
-            GetComponent<Rigidbody2D>().linearVelocity = isSailing ? transform.up : Vector2.zero;
         }
 
         {
             float value = turn.action.ReadValue<float>();
+            GetComponent<Rigidbody2D>().linearVelocity = isSailing ? transform.up : Vector2.zero;
             GetComponent<Rigidbody2D>().angularVelocity = isSailing ? value * turnSpeed : 0f;
         }
 
